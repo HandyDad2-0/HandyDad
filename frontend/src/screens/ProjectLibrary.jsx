@@ -1,3 +1,4 @@
+import ProjectPhoto from "../components/ProjectPhoto.jsx";
 import { useMemo, useState } from "react";
 import { projects, CATEGORY_LABELS, SKILL_LABELS } from "../data/projects.js";
 import { filterProjects, hasActiveFilters, formatHours, describeFilters } from "../lib/libraryFilters.js";
@@ -72,7 +73,7 @@ export default function ProjectLibrary({ onSelectProject, onDescribeIdea }) {
         <ul className="project-grid">
           {filtered.map((p) => (
             <li key={p.id} className="project-card">
-              <div className="project-photo" aria-hidden="true">[project photo]</div>
+              <ProjectPhoto project={p} className="project-photo" />
               <div className="project-card-body">
                 <h3 style={{ fontSize: 16 }}>
                   <button className="card-link" onClick={() => onSelectProject(p.id)}>{p.name}</button>

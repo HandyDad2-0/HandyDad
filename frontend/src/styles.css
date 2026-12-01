@@ -889,3 +889,36 @@ textarea[aria-invalid="true"] {
   font-size: 13px;
   color: var(--ok-text);
 }
+
+/* Project photos: real image or labelled placeholder, same box either way */
+.project-photo.photo-img,
+.detail-photo.photo-img {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+}
+
+.detail-photo.photo-img {
+  max-height: 260px;
+}
+
+.photo-placeholder {
+  padding: 12px;
+  text-align: center;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.detail-photo {
+  width: 100%;
+}
+
+/* Keep the three nav tabs on one row at 375px even with the saved count */
+@media (max-width: 420px) {
+  .nav-tabs {
+    gap: 12px;
+  }
+  .nav-tab {
+    font-size: 13px;
+  }
+}

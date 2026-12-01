@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { getProjectById } from "../data/projects.js";
 import { checkDimensionFit } from "../lib/dimensionFitApi.js";
 import { getTierBreakdown } from "../lib/materials.js";
+import { formatCategory, formatQuantity } from "../lib/materialLabels.js";
 
 const TIER_LABELS = { pine: "Pine (Budget)", cedar: "Cedar (Mid-Range)", composite: "Composite (Premium)" };
 
@@ -140,7 +141,7 @@ export default function SpaceCheckResults({ projectId, input, onEditDimensions }
               {t.items.length > 0 ? (
                 <ul style={{ fontSize: 13, color: "#4a4133", paddingLeft: 18, margin: 0 }}>
                   {t.items.map((item) => (
-                    <li key={item.id}>{item.category}: {item.quantity} {item.unit} &mdash; ${item.lineCost.toFixed(2)}</li>
+                    <li key={item.id}>{formatCategory(item.category)}: {formatQuantity(item.quantity, item.unit)} &mdash; ${item.lineCost.toFixed(2)}</li>
                   ))}
                 </ul>
               ) : (

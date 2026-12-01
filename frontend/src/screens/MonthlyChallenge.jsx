@@ -133,7 +133,7 @@ export default function MonthlyChallenge() {
                   <li key={s.id} className={`leaderboard-row ${rank === 1 ? "rank-1" : ""}`}>
                     {/* The <ol> already numbers the rows for assistive tech. */}
                     <div className="rank-badge" aria-hidden="true">{rank}</div>
-                    <div className="submission-photo" aria-hidden="true">{s.photoLabel}</div>
+                    <div className="submission-photo" aria-hidden="true">{(s.title || "?").trim().charAt(0).toUpperCase()}</div>
                     <div style={{ flexGrow: 1 }}>
                       <h3 style={{ fontSize: 15 }}>{s.title}</h3>
                       <p style={{ fontSize: 13, color: "var(--text-muted)", margin: "2px 0 0" }}>by {s.builderName}</p>

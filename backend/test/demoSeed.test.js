@@ -113,6 +113,19 @@ test("the running server shows seeded builds straight away, because the store re
 });
 
 test("seeding on the first day of a new month fills the NEW month, not the archived one", () => {
+  // Start from a November state explicitly. Without this the store starts from
+  // the real current month, so the test only worked while the real date was
+  // still in November.
+  fs.writeFileSync(
+    _internal.STATE_PATH,
+    JSON.stringify({
+      monthLabel: "November Build of the Month",
+      votingClosesAt: new Date(2026, 10, 30, 23, 59, 59).toISOString(),
+      submissions: [],
+      votes: {},
+      archive: [],
+    }),
+  );
   addSubmission({ title: "Last month's entry", builderName: "Someone" }, new Date(2026, 10, 15)); // Nov 15
   const dec2 = new Date(2026, 11, 2);
   const result = seedDemoChallenge({ now: dec2 });

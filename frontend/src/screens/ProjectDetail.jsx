@@ -1,4 +1,5 @@
 import { useState } from "react";
+import ProjectPhoto from "../components/ProjectPhoto.jsx";
 import AskHandyDad from "../components/AskHandyDad.jsx";
 import { getProjectById, CATEGORY_LABELS, SKILL_LABELS, timeBucket } from "../data/projects.js";
 
@@ -15,7 +16,7 @@ export default function ProjectDetail({ projectId, from, isSaved, onToggleSaved,
 
       <div className="detail-layout">
         <div style={{ flex: "1.3", display: "flex", flexDirection: "column", gap: 20 }}>
-          <div className="detail-photo" aria-hidden="true">[project photo]</div>
+          <ProjectPhoto project={project} className="detail-photo" />
           <div>
             <div className="tag-row" style={{ marginBottom: 10 }}>
               <span className={`tag ${project.category === "chore_easing" ? "chore" : ""}`}>

@@ -1,4 +1,5 @@
-import express from "express";
+
+import { pathToFileURL } from "node:url";import express from "express";
 import { getChallenge, addSubmission, castVote, getArchive } from "./lib/challengeStore.js";
 import { handleQuestion } from "./lib/qa.js";
 import { handleProjectMatch } from "./lib/projectMatch.js";
@@ -74,7 +75,8 @@ app.use((err, req, res, next) => {
 });
 
 const PORT = process.env.PORT || 3001;
-if (import.meta.url === `file://${process.argv[1]}`) {
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   app.listen(PORT, () => {
     console.log(`HandyDad backend listening on http://localhost:${PORT}`);
   });

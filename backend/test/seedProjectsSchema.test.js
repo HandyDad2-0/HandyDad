@@ -12,7 +12,7 @@
 
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { computeAllTiers } from "../materials-engine.js";
 import { checkFit } from "../dimension-fit-engine.js";
 import { SKILL_ORDER, TIME_LIMITS, fitsTime } from "../../frontend/src/lib/libraryFilters.js";
@@ -24,6 +24,11 @@ const SKILL_LEVELS = new Set(SKILL_ORDER); // whatever the R6 skill filter under
 const OBSTACLE_TYPES = new Set(["slope", "tree", "fence_line", "utility_lines"]);
 const MATERIAL_CATEGORIES = new Set(["framing", "decking", "fasteners", "hardware", "finish"]);
 const KNOWN_PENDING_FIELDS = new Set(["obstacles_relevant", "materials"]);
+
+// Project images are static files the frontend serves from
+// frontend/public/images/projects/, named after the project id.
+const PROJECT_IMAGES_DIR = new URL("../../frontend/public/images/projects/", import.meta.url);
+const IMAGE_EXTENSIONS = ["jpg", "jpeg", "png", "webp"];
 
 // Every field a project must carry. budget_estimate_reference is required for
 // now because ProjectDetail.jsx reads it unconditionally for the "Budget
@@ -43,6 +48,7 @@ const REQUIRED_FIELDS = [
   "materials",
   "budget_estimate_reference",
   "description",
+  "image",
 ];
 // Optional bookkeeping fields. Anything else is almost certainly a typo
 // (e.g. "skill_lvl"), which would otherwise silently fall through the filters.
@@ -100,6 +106,17 @@ for (const project of seedProjects) {
     assert.equal(typeof project.description, "string");
     assert.ok(project.description.trim().length > 0);
 
+    // image: { src, alt }, src pointing at this project's own file
+    assert.ok(project.image && typeof project.image === "object", "image must be an object { src, alt }");
+    assert.deepEqual(Object.keys(project.image).sort(), ["alt", "src"], "image should have exactly src and alt");
+    assert.match(
+      project.image.src,
+      new RegExp(`^/images/projects/${project.id}\\.(${IMAGE_EXTENSIONS.join("|")})$`),
+      "image.src should be /images/projects/<project id>.<jpg|jpeg|png|webp>"
+    );
+    assert.equal(typeof project.image.alt, "string");
+    assert.ok(project.image.alt.trim().length > 0, "image.alt must be nonempty (screen readers read it)");
+
     // footprint / clearance — what the dimension-fit engine reads directly
     assert.ok(project.footprint && typeof project.footprint === "object");
     assert.ok(isPositiveNumber(project.footprint.length_ft));
@@ -139,6 +156,15 @@ for (const project of seedProjects) {
         assert.ok(KNOWN_PENDING_FIELDS.has(field), `unknown pending_fields entry "${field}"`);
       }
     }
+  });
+
+  test(`${project.id}: image file exists`, () => {
+    const file = project.image?.src?.replace(/^\/images\/projects\//, "");
+    assert.ok(file, "image.src is missing");
+    assert.ok(
+      existsSync(new URL(file, PROJECT_IMAGES_DIR)),
+      `missing image file frontend/public/images/projects/${file}`
+    );
   });
 
   test(`${project.id}: time and skill tags are usable by the R6 library filters`, () => {

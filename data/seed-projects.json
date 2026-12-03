@@ -64,7 +64,11 @@
         150
       ]
     },
-    "description": "A framed, in-ground sandbox with a bench-style lid to keep debris and pets out overnight. Good first project for parents building with young kids underfoot."
+    "description": "A framed, in-ground sandbox with a bench-style lid to keep debris and pets out overnight. Good first project for parents building with young kids underfoot.",
+    "image": {
+      "src": "/images/projects/kid-backyard-sandbox.jpg",
+      "alt": "A smiling toddler sitting in a sandbox full of sand with a bucket and toys, next to a wooden fence"
+    }
   },
   {
     "id": "kid-picnic-table",
@@ -129,7 +133,11 @@
         200
       ]
     },
-    "description": "A scaled-down picnic table sized for kids 4-10, seating up to four. Reuses the same joinery as the adult version, so it's a good starter build."
+    "description": "A scaled-down picnic table sized for kids 4-10, seating up to four. Reuses the same joinery as the adult version, so it's a good starter build.",
+    "image": {
+      "src": "/images/projects/kid-picnic-table.jpg",
+      "alt": "A wooden picnic table with attached bench seats on a grass lawn"
+    }
   },
   {
     "id": "kid-a-frame-swing-set",
@@ -197,7 +205,11 @@
         420
       ]
     },
-    "description": "A classic A-frame with one swing seat, rated for up to 150 lbs. Needs the widest clearance in this set because of the swing's arc."
+    "description": "A classic A-frame with one swing seat, designed for one child up to 150 lbs. Needs the widest clearance in this set because of the swing's arc.",
+    "image": {
+      "src": "/images/projects/kid-a-frame-swing-set.jpg",
+      "alt": "A child on a swing hanging from the wooden A-frame end of a backyard playset, over a bed of wood chips"
+    }
   },
   {
     "id": "kid-simple-playhouse",
@@ -263,7 +275,11 @@
         850
       ]
     },
-    "description": "A basic four-wall, pitched-roof playhouse with a door and one window cutout, no flooring included. The biggest build here, and a good early test case for the safety/complication rules once they're live."
+    "description": "A basic four-wall, pitched-roof playhouse with a door and one window cutout, no flooring included. The longest build in the library.",
+    "image": {
+      "src": "/images/projects/kid-simple-playhouse.jpg",
+      "alt": "A tall wooden playhouse with a pitched roof and small windows, under trees in a backyard"
+    }
   },
   {
     "id": "kid-mud-kitchen",
@@ -335,7 +351,11 @@
         230
       ]
     },
-    "description": "A kid-height (about 24 in.) play counter with a drop-in stainless steel bowl as a sink, a backsplash with utensil hooks, and a lower shelf for pots. Designed to pair with the Backyard Sandbox. Cutting the bowl opening needs a jigsaw."
+    "description": "A kid-height (about 24 in.) play counter with a drop-in stainless steel bowl as a sink, a backsplash with utensil hooks, and a lower shelf for pots. Designed to pair with the Backyard Sandbox. Cutting the bowl opening needs a jigsaw.",
+    "image": {
+      "src": "/images/projects/kid-mud-kitchen.jpg",
+      "alt": "A young child in a cap playing with pots, bowls and a spoon at an outdoor play counter"
+    }
   },
   {
     "id": "kid-adirondack-chair",
@@ -391,7 +411,11 @@
         140
       ]
     },
-    "description": "A scaled-down Adirondack chair for kids ages 3-8, with the seat about 10 in. off the ground. Most cuts are straight, but the curved back and arm profiles need a jigsaw, making it a small step up from the Kids' Picnic Table."
+    "description": "A scaled-down Adirondack chair for kids ages 3-8, with the seat about 10 in. off the ground. Most cuts are straight, but the curved back and arm profiles need a jigsaw, making it a small step up from the Kids' Picnic Table.",
+    "image": {
+      "src": "/images/projects/kid-adirondack-chair.jpg",
+      "alt": "A row of brightly colored Adirondack chairs on a lawn in front of trees"
+    }
   },
   {
     "id": "kid-balance-beam",
@@ -457,7 +481,11 @@
         100
       ]
     },
-    "description": "An 8 ft beam on low, wide feet that holds the walking surface about 4 in. off the ground. The fastest and cheapest build in the library. The 3 ft clearance is a fall zone needed on each side of the beam."
+    "description": "An 8 ft beam on low, wide feet that holds the walking surface about 4 in. off the ground. One of the fastest and cheapest builds in the library. The 3 ft clearance is a fall zone needed on each side of the beam.",
+    "image": {
+      "src": "/images/projects/kid-balance-beam.jpg",
+      "alt": "A girl balancing as she walks up a sloped wooden beam in a park"
+    }
   },
   {
     "id": "kid-art-easel",
@@ -543,7 +571,11 @@
         150
       ]
     },
-    "description": "A freestanding A-frame easel with a chalkboard panel on each face, a paper-roll bar across the top, and a chalk and paint tray. Two kids can use it at once, so it needs 3 ft of clearance on both the front and the back. A chain stop keeps the legs from splaying."
+    "description": "A freestanding A-frame easel with a chalkboard panel on each face, a paper-roll bar across the top, and a chalk and paint tray. Two kids can use it at once, so it needs 3 ft of clearance on both the front and the back. A chain stop keeps the legs from splaying.",
+    "image": {
+      "src": "/images/projects/kid-art-easel.jpg",
+      "alt": "A young boy painting a colorful picture on a wooden easel outdoors"
+    }
   },
   {
     "id": "kid-play-stand",
@@ -629,7 +661,11 @@
         330
       ]
     },
-    "description": "A freestanding counter with a front display shelf, two uprights holding a fabric awning, and a chalkboard sign panel. Doubles as a pretend shop or puppet theater. The upright frame and awning make it intermediate, and optional locking casters let it roll into storage. Needs 3 ft of clearance in front."
+    "description": "A freestanding counter with a front display shelf, two uprights holding a fabric awning, and a chalkboard sign panel. Doubles as a pretend shop or puppet theater. The upright frame and awning make it intermediate, and optional locking casters let it roll into storage. Needs 3 ft of clearance in front.",
+    "image": {
+      "src": "/images/projects/kid-play-stand.jpg",
+      "alt": "A small wooden market stand with shelves stocked with bottled drinks"
+    }
   },
   {
     "id": "chore-raised-garden-bed",
@@ -689,6 +725,10 @@
       ]
     },
     "description": "A single 4x8 raised bed, about 12 in. deep, for anyone starting a vegetable or flower garden. One of the fastest builds in the library.",
+    "image": {
+      "src": "/images/projects/chore-raised-garden-bed.jpg",
+      "alt": "A raised garden bed full of lettuce and other leafy greens"
+    },
     "_note": "obstacles_relevant taken directly from the example given in docs/basic-safety-complication-flagging-rules.md ('a raised bed cares about slope and utility lines'); still worth Austin confirming."
   },
   {
@@ -755,7 +795,11 @@
         170
       ]
     },
-    "description": "An open-sided rack that keeps a cord of firewood off the ground and covered on top. Solves the classic firewood-rotting-in-a-pile problem."
+    "description": "An open-sided rack that keeps about a face cord of firewood (roughly a third of a full cord) off the ground and covered on top. Solves the classic firewood-rotting-in-a-pile problem.",
+    "image": {
+      "src": "/images/projects/chore-firewood-storage-rack.jpg",
+      "alt": "A firewood rack with a roof, stacked full of split logs, with snow on the ground"
+    }
   },
   {
     "id": "chore-compost-bin",
@@ -828,7 +872,11 @@
         250
       ]
     },
-    "description": "A three-bin compost system so users can rotate active, curing, and finished compost separately. A step up in complexity, but still no power tools beyond a drill."
+    "description": "A three-bin compost system, with a hinged lid on each bay, so users can rotate active, curing, and finished compost separately. A step up in complexity, but still no power tools beyond a drill.",
+    "image": {
+      "src": "/images/projects/chore-compost-bin.jpg",
+      "alt": "A wooden slatted compost bin holding vegetable scraps in a garden"
+    }
   },
   {
     "id": "chore-trash-recycling-corral",
@@ -908,6 +956,10 @@
       ]
     },
     "description": "A slatted enclosure with a hinged gate that hides trash and recycling bins from the street. The gate swing is why it needs more clearance than the garden bed or firewood rack.",
+    "image": {
+      "src": "/images/projects/chore-trash-recycling-corral.jpg",
+      "alt": "A blue food-waste bin standing beside a wooden fence"
+    },
     "_note": "obstacles_relevant is a draft guess (gate swing suggests proximity to a fence line) - needs Austin's confirmation, not asserted as final."
   },
   {
@@ -973,7 +1025,11 @@
         140
       ]
     },
-    "description": "A low, cross-braced platform that raises one 55-gallon rain barrel 18-24 in. so a watering can fits under the spigot and a soaker hose can drain by gravity. A full barrel weighs about 460 lbs, so the stand must sit on level, compacted gravel or pavers, not bare soil or a deck. The barrel and downspout diverter are not included in the materials list."
+    "description": "A low, cross-braced platform that raises one 55-gallon rain barrel 18-24 in. so a watering can fits under the spigot and a soaker hose can drain by gravity. A full barrel weighs about 460 lbs, so the stand must sit on level, compacted gravel or pavers, not bare soil or a deck. The barrel and downspout diverter are not included in the materials list.",
+    "image": {
+      "src": "/images/projects/chore-rain-barrel-stand.jpg",
+      "alt": "An orange rain barrel raised on a brick stand under a downspout, with a hose attached"
+    }
   },
   {
     "id": "chore-potting-bench",
@@ -1039,7 +1095,11 @@
         280
       ]
     },
-    "description": "A waist-height (about 36 in.) work surface with a slatted lower shelf for soil bags and a back rail with hooks for hand tools. A workstation for repotting and seed-starting next to the Raised Garden Bed rather than a second growing space. Needs 3 ft of clearance on the work side."
+    "description": "A waist-height (about 36 in.) work surface with a slatted lower shelf for soil bags and a back rail with hooks for hand tools. A workstation for repotting and seed-starting next to the Raised Garden Bed rather than a second growing space. Needs 3 ft of clearance on the work side.",
+    "image": {
+      "src": "/images/projects/chore-potting-bench.jpg",
+      "alt": "A rustic wooden bench holding potted plants beside garden steps"
+    }
   },
   {
     "id": "chore-tool-storage-bench",
@@ -1119,7 +1179,11 @@
         360
       ]
     },
-    "description": "A seat-height bench with a lift-up lid over a weather-resistant box sized for long-handled tools, gloves, and hose fittings. Lid-stay hinges keep the lid from slamming shut, which matters in homes with kids. Needs 3 ft of clearance for the lid to open. The most expensive chore-easing build in the library."
+    "description": "A seat-height bench with a lift-up lid over a weather-resistant box sized for long-handled tools, gloves, and hose fittings. Lid-stay hinges keep the lid from slamming shut, which matters in homes with kids. Needs 3 ft of clearance for the lid to open. The most expensive chore-easing build in the library.",
+    "image": {
+      "src": "/images/projects/chore-tool-storage-bench.jpg",
+      "alt": "Hand trowels, pruners and garden tools laid out in a row on a wooden board"
+    }
   },
   {
     "id": "chore-hose-holder-post",
@@ -1191,7 +1255,11 @@
         95
       ]
     },
-    "description": "A single 4x4 post with a hose hanger and a small nozzle shelf, set on a ground spike or a buried footing next to the spigot. Keeps the hose coiled and off the lawn. Either option means digging, so call 811 to have buried utility lines marked first."
+    "description": "A single 4x4 post with a hose hanger and a small nozzle shelf, set on a ground spike or a buried footing next to the spigot. Keeps the hose coiled and off the lawn. Both options go into the ground, so call 811 to have buried utility lines marked first.",
+    "image": {
+      "src": "/images/projects/chore-hose-holder-post.jpg",
+      "alt": "A garden hose coiled on a hanger mounted on a wall beside a spigot"
+    }
   },
   {
     "id": "chore-toy-storage-box",
@@ -1263,6 +1331,10 @@
         210
       ]
     },
-    "description": "A slatted, ventilated storage box with a drainage floor for balls, sand toys, and outdoor gear. Counted as chore-easing because it tackles a recurring cleanup task. Following CPSC toy chest guidance, it has no latch, keeps its ventilation gaps, and uses lid supports that hold the lid open in any position. Needs 3 ft of clearance for the lid."
+    "description": "A slatted, ventilated storage box with a drainage floor for balls, sand toys, and outdoor gear. Counted as chore-easing because it tackles a recurring cleanup task. Following CPSC toy chest guidance, it has no latch, keeps its ventilation gaps, and uses lid supports that hold the lid open in any position. Needs 3 ft of clearance for the lid.",
+    "image": {
+      "src": "/images/projects/chore-toy-storage-box.jpg",
+      "alt": "A pile of colorful wooden toys"
+    }
   }
 ]

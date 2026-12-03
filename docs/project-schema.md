@@ -52,6 +52,7 @@ Field-by-field, and which system owns/reads it:
 | `obstacles_relevant` | array of `slope`\|`tree`\|`fence_line`\|`utility_lines` | content (Austin) | Austin's Rule 4 |
 | `materials` | array (BOM, see `docs/budget-materials.md`) | Razee | Razee's tier-pricing engine |
 | `skill_level`, `build_time_hours`, `category`, `description` | as today | content (Austin) | Project Library browse/filter (S-01), Project Detail (S-04) |
+| `image.src` / `image.alt` | string / string | content (Austin) | Project Library and Project Detail screens (Shaket) |
 
 `materials` is the only field this doc adds ownership of for Razee specifically — everything else in the footprint/clearance/obstacle group is content Austin already half-has (as prose) and just needs reshaped into numbers.
 
@@ -84,6 +85,8 @@ Footprint and clearance convert directly from Austin's existing text (no new res
 
 **Update (Nov 4, 2026):** The library is now 18 projects. The 10 new entries come from `docs/Seed Project Library Expansion.docx` (dimensions, build times, skill levels, and reference budgets as written there), each with a full `materials` BOM. `obstacles_relevant` is now filled on every project, so nothing is left in `pending_fields`. Projects that involve digging (sandbox, swing set anchors, raised bed, hose post footing) all list `utility_lines`. All 18 remain `engineer_review_required: false` with no `max_unassisted_height_ft`. Content-specific safety rules (no latch on the toy box, lid stays on lidded storage, `utility_lines` on digging projects) are pinned by `backend/test/seedProjectSafety.test.js`.
 
+**Update (Dec 2, 2026):** Every project now has an `image` field: `{ "src": "/images/projects/<id>.jpg", "alt": "..." }`. The file lives at `frontend/public/images/projects/<id>.<ext>`, which Vite serves at `/images/projects/...` in dev and copies into the build. `src` must be named after the project id (`.jpg`, `.jpeg`, `.png` or `.webp`), and `alt` is the screen-reader text, so it should describe what the photo actually shows. The same pass reviewed every description for accuracy (e.g. the balance beam is no longer called the cheapest build, since the hose holder post costs less).
+
 ## Validation
 
 `backend/test/seedProjectsSchema.test.js` checks every project in `data/seed-projects.json` against this schema. Run it on its own with `npm run validate:seed` from the repo root (it also runs as part of `npm test`). Beyond field types, it enforces:
@@ -92,6 +95,7 @@ Footprint and clearance convert directly from Austin's existing text (no new res
 - `skill_level` is a level the R6 skill filter knows, and `build_time_hours.max` fits the longest R6 time filter (a week, 40 hrs), so every project shows up under some filter;
 - beginner projects fit a weekend (16 hrs), so the time and skill tags don't contradict each other;
 - every project has a non-empty `materials` BOM unless `materials` is listed in `pending_fields`, and `pending_fields` doesn't list a field that's already filled in;
+- every project has an `image` with `src` named after its id and a nonempty `alt`, and the image file exists under `frontend/public/images/projects/`;
 - `budget_estimate_reference` is present, since Project Detail still reads it (drop this rule if the field is retired);
 - every BOM prices through the materials engine, and every project runs through the dimension-fit engine.
 

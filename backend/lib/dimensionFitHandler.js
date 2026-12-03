@@ -23,23 +23,23 @@ function isValidDimension(value, max) {
  * obstacles: { sloped?, attachedToStructure?, hasTree?, hasFenceLine?, hasUtilityLines? }
  * -> { flags, hasBlockingFlags } (see dimension-fit-engine.js for the shape of each flag)
  */
-export function handleDimensionFit(req, res) {
-  const body = req.body ?? {};
+export function evaluateDimensionFit(body = {}) {
+  body = body ?? {};
   const { projectId, length_ft, width_ft, clearance_ft, entered_height_ft, setback_required_ft, distance_to_property_line_ft, obstacles } = body;
 
   if (typeof projectId !== "string" || !projectId.trim()) {
-    return res.status(400).json({
+    return { status: 400, body: {
       code: "INVALID_PROJECT_ID",
       message: "projectId must be a nonempty string.",
-    });
+    } };
   }
 
   const project = projectsById.get(projectId);
   if (!project) {
-    return res.status(404).json({
+    return { status: 404, body: {
       code: "PROJECT_NOT_FOUND",
       message: "The selected project was not found.",
-    });
+    } };
   }
 
   const badFields = [];
@@ -48,11 +48,11 @@ export function handleDimensionFit(req, res) {
   if (!isValidDimension(clearance_ft, MAX_DIMENSION_FT)) badFields.push("clearance_ft");
 
   if (badFields.length > 0) {
-    return res.status(400).json({
+    return { status: 400, body: {
       code: "INVALID_DIMENSIONS",
       message: `length_ft, width_ft, and clearance_ft must each be a finite number greater than 0 and at most ${MAX_DIMENSION_FT} (invalid: ${badFields.join(", ")}).`,
       fields: badFields,
-    });
+    } };
   }
 
   // entered_height_ft is only required when this project has a Rule 3
@@ -61,20 +61,20 @@ export function handleDimensionFit(req, res) {
   let heightFt = null;
   if (needsHeight) {
     if (!isValidDimension(entered_height_ft, MAX_HEIGHT_FT)) {
-      return res.status(400).json({
+      return { status: 400, body: {
         code: "INVALID_HEIGHT",
         message: `This project needs entered_height_ft: a finite number greater than 0 and at most ${MAX_HEIGHT_FT}.`,
         fields: ["entered_height_ft"],
-      });
+      } };
     }
     heightFt = entered_height_ft;
   } else if (entered_height_ft != null) {
     if (!isValidDimension(entered_height_ft, MAX_HEIGHT_FT)) {
-      return res.status(400).json({
+      return { status: 400, body: {
         code: "INVALID_HEIGHT",
         message: `entered_height_ft must be a finite number greater than 0 and at most ${MAX_HEIGHT_FT}.`,
         fields: ["entered_height_ft"],
-      });
+      } };
     }
     heightFt = entered_height_ft;
   }
@@ -83,18 +83,18 @@ export function handleDimensionFit(req, res) {
   // runs the setback check when both end up present, same "validated if
   // supplied, never required" treatment as entered_height_ft above.
   if (setback_required_ft != null && !isValidDimension(setback_required_ft, MAX_DIMENSION_FT)) {
-    return res.status(400).json({
+    return { status: 400, body: {
       code: "INVALID_SETBACK",
       message: `setback_required_ft must be a finite number greater than 0 and at most ${MAX_DIMENSION_FT}.`,
       fields: ["setback_required_ft"],
-    });
+    } };
   }
   if (distance_to_property_line_ft != null && !isValidDimension(distance_to_property_line_ft, MAX_DIMENSION_FT)) {
-    return res.status(400).json({
+    return { status: 400, body: {
       code: "INVALID_SETBACK",
       message: `distance_to_property_line_ft must be a finite number greater than 0 and at most ${MAX_DIMENSION_FT}.`,
       fields: ["distance_to_property_line_ft"],
-    });
+    } };
   }
 
   const obstacleInput = obstacles ?? {};
@@ -102,11 +102,11 @@ export function handleDimensionFit(req, res) {
     (field) => obstacleInput[field] != null && typeof obstacleInput[field] !== "boolean"
   );
   if (badObstacleFields.length > 0) {
-    return res.status(400).json({
+    return { status: 400, body: {
       code: "INVALID_OBSTACLES",
       message: `obstacles fields must be booleans when present (invalid: ${badObstacleFields.join(", ")}).`,
       fields: badObstacleFields,
-    });
+    } };
   }
 
   const result = checkFit(project, {
@@ -123,5 +123,11 @@ export function handleDimensionFit(req, res) {
     hasUtilityLines: obstacleInput.hasUtilityLines ?? false,
   });
 
-  return res.json(result);
+  return { status: 200, body: result };
+}
+
+// Keep the existing HTTP contract while allowing custom drafts to reuse validation.
+export function handleDimensionFit(req, res) {
+  const { status, body } = evaluateDimensionFit(req.body);
+  return res.status(status).json(body);
 }

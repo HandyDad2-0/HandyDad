@@ -5,6 +5,7 @@ import { handleProjectMatch } from "./lib/projectMatch.js";
 import { handleDimensionFit } from "./lib/dimensionFitHandler.js";
 import { createRateLimiter } from "./lib/rateLimit.js";
 import { handleListProjects, handleGetProject, handleGetProjectMaterials } from "./lib/projectsHandlers.js";
+import { createCustomIdeaHandlers } from "./lib/customIdeaHandler.js";
 
 const app = express();
 app.use(express.json({ limit: "10kb" }));
@@ -20,9 +21,15 @@ const submitLimiter = createRateLimiter({
   error: "You've submitted several builds recently. Please try again in a little while.",
   message: "You've submitted several builds recently. Please try again in a little while.",
 });
+const customIdeaLimiter = createRateLimiter({ windowMs: 60 * 60 * 1000, max: 30, message: "Too many custom builds saved. Please try again later." });
+const { saveCustomIdea, getCustomIdea, listCustomIdeas, updateCustomIdeaSpaceCheck } = createCustomIdeaHandlers();
 
 app.post("/api/qa/questions", handleQuestion);
 app.post("/api/ideas/match", handleProjectMatch);
+app.post("/api/ideas/custom", customIdeaLimiter, saveCustomIdea);
+app.get("/api/ideas/custom", listCustomIdeas);
+app.get("/api/ideas/custom/:id", getCustomIdea);
+app.patch("/api/ideas/custom/:id/space-check", customIdeaLimiter, updateCustomIdeaSpaceCheck);
 app.post("/api/dimension-fit", handleDimensionFit);
 app.get("/api/projects", handleListProjects);
 app.get("/api/projects/:id", handleGetProject);
